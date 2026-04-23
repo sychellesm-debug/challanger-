@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Challenge Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ── CONFETTI CANVAS ── -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ── HOME SCREEN ── -->
+  <div id="home-screen" class="screen active">
+    <div class="noise"></div>
+    <button id="theme-toggle-home" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
+      <span class="theme-icon">🌙</span>
+    </button>
+    <div class="home-card">
+      <div class="logo-mark">⚡</div>
+      <h1 class="brand">DAILY<br>CHALLENGE</h1>
+      <p class="tagline">Push yourself. One challenge at a time.</p>
+      <div class="input-group">
+        <input type="text" id="name-input" placeholder="Enter your name…" maxlength="24" autocomplete="off"/>
+        <button id="start-btn" class="btn btn-primary">Let's go <span class="arrow">→</span></button>
+      </div>
+      <p id="name-error" class="error-msg hidden">Please enter your name first!</p>
+    </div>
+  </div>
+
+  <!-- ── MAIN APP SCREEN ── -->
+  <div id="app-screen" class="screen">
+    <div class="noise"></div>
+
+    <header class="top-bar">
+      <span id="welcome-text" class="welcome"></span>
+      <div class="header-right">
+        <div class="streak-badge" id="streak-badge" title="Current streak">
+          🔥 <span id="streak-count">0</span>
+        </div>
+        <button id="theme-toggle-app" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <button id="reset-btn" class="btn btn-ghost">Reset</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="challenge-area">
+
+        <!-- DIFFICULTY SELECTOR -->
+        <div class="difficulty-row">
+          <span class="section-label">DIFFICULTY</span>
+          <div class="diff-pills">
+            <button class="diff-pill active" data-diff="easy">😌 Easy</button>
+            <button class="diff-pill" data-diff="medium">🔥 Medium</button>
+            <button class="diff-pill" data-diff="hard">💀 Hard</button>
+          </div>
+        </div>
+
+        <p class="section-label" style="margin-top:10px">TODAY'S CHALLENGE</p>
+
+        <div class="challenge-box" id="challenge-box">
+          <div class="challenge-idle" id="challenge-idle">
+            <span class="idle-icon">🎯</span>
+            <p>Hit the button to get your challenge!</p>
+          </div>
+          <div class="challenge-content hidden" id="challenge-content">
+            <span class="diff-tag" id="diff-tag"></span>
+            <p class="challenge-text" id="challenge-text"></p>
+          </div>
+        </div>
+
+        <!-- COUNTDOWN TIMER -->
+        <div class="timer-area hidden" id="timer-area">
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+              <circle class="ring-bg" cx="40" cy="40" r="34"/>
+              <circle class="ring-fg" id="ring-fg" cx="40" cy="40" r="34"/>
+            </svg>
+            <span class="timer-display" id="timer-display">0:00</span>
+          </div>
+          <div class="timer-controls">
+            <button class="btn btn-ghost btn-sm" id="timer-start-btn">▶ Start</button>
+            <button class="btn btn-ghost btn-sm" id="timer-reset-btn">↺ Reset</button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="generate-btn" class="btn btn-primary btn-large">Generate Challenge</button>
+          <button id="complete-btn" class="btn btn-success hidden">✓ Mark Complete</button>
+        </div>
+
+        <div id="completed-msg" class="completed-toast hidden">
+          🎉 Nice work! Challenge completed!
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-value" id="total-completed">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value" id="best-streak">0</span>
+          <span class="stat-label">Best Streak</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value" id="challenges-today">0</span>
+          <span class="stat-label">Today</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
